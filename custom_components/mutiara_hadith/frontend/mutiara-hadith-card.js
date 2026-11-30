@@ -40,6 +40,16 @@ const ARABIC = /[\u0600-\u06FF]/;
 const esc = (v) =>
   String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+const safeUrl = (u) => {
+  if (!u) return null;
+  try {
+    const p = new URL(u, window.location.href);
+    return p.protocol === "http:" || p.protocol === "https:" ? p.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const paras = (text) =>
   String(text ?? "")
     .split(/\n\s*\n/)
@@ -193,7 +203,7 @@ class MutiaraHadithCard extends HTMLElement {
         <div class="pane ${h ? "fixed" : ""}" style="${h ? `height:${h}px` : ""}" role="tabpanel">${panes[this._tab] ?? panes.maksud}</div>
         <div class="ft">
           ${this._config.show_attribution ? `<span class="attr">${esc(a.attribution ?? "Sumber: MyHadith, JAKIM")}</span>` : "<span></span>"}
-          ${a.url ? `<a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Baca di MyHadith ↗</a>` : ""}
+          ${safeUrl(a.url) ? `<a class="btn" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">Baca di MyHadith ↗</a>` : ""}
         </div>
       </ha-card>`;
 

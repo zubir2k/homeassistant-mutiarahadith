@@ -16,6 +16,7 @@
   "loggers": [
     "custom_components.mutiara_hadith"
   ],
+  "quality_scale": "bronze",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.4.5"
